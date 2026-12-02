@@ -1,0 +1,12 @@
+# Eredeti tanfolyami forrásmappák (helyben maradnak, nem kerülnek fel publikus repóba)
+kérdések/
+oktatási anyagok pdf/
+oktatási anyagok pdf into md/
+
+# Belső tervezési dokumentumok
+docs/
+
+# Rendszer- és szerkesztőfájlok
+.DS_Store
+Thumbs.db
+desktop.ini

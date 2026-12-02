@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gépkezelői Vizsgagyakorló – 57 tétel</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="header-brand">
+          <h1 class="app-title">Gépkezelői Vizsgagyakorló</h1>
+          <p class="app-subtitle">57 szóbeli tétel + feleletválasztós kvíz • ÁMVEÜV, ÁÜTIV, 3312, 4361</p>
+        </div>
+        <div class="header-actions no-print">
+          <button type="button" id="reset-progress-btn" class="btn btn-danger-ghost">Haladás törlése</button>
+        </div>
+      </div>
+      <div class="container">
+        <div id="storage-warning" class="storage-warning no-print" role="alert" hidden>
+          A böngésző helyi tárhelye (localStorage) nem elérhető – a haladás csak ebben a munkamenetben marad meg.
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-bar no-print" aria-label="Szűrés, haladás és nézetválasztás">
+      <div class="container controls-inner">
+        <div id="module-filter" class="module-filter" role="group" aria-label="Modulszűrő"></div>
+
+        <div id="progress-summary" class="progress-summary" aria-live="polite"></div>
+
+        <nav id="view-tabs" class="view-tabs" role="tablist" aria-label="Gyakorlási nézetek">
+          <button
+            type="button"
+            id="tab-flashcards"
+            class="tab-btn is-active"
+            role="tab"
+            data-tab="flashcards"
+            aria-controls="view-flashcards"
+            aria-selected="true"
+          >Szóbeli tételek</button>
+          <button
+            type="button"
+            id="tab-quiz"
+            class="tab-btn"
+            role="tab"
+            data-tab="quiz"
+            aria-controls="view-quiz"
+            aria-selected="false"
+          >Feleletválasztós kvíz</button>
+          <button
+            type="button"
+            id="tab-reader"
+            class="tab-btn"
+            role="tab"
+            data-tab="reader"
+            aria-controls="view-reader"
+            aria-selected="false"
+          >Tananyag (Olvasó)</button>
+        </nav>
+      </div>
+    </section>
+
+    <main class="app-main">
+      <div class="container">
+        <section
+          id="view-flashcards"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="tab-flashcards"
+        ></section>
+
+        <section
+          id="view-quiz"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="tab-quiz"
+          hidden
+        ></section>
+
+        <section
+          id="view-reader"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="tab-reader"
+          hidden
+        ></section>
+      </div>
+    </main>
+
+    <footer class="app-footer no-print">
+      <div class="container footer-inner">
+        <p class="shortcut-hint">Billentyűk: Szóköz = kulcspontok, R = részletes, 1/2/3 = értékelés, ←/→ = lapozás</p>
+        <p class="storage-note">A haladás és a hibás kvízkérdések helyben, a böngésződben mentődnek el.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="js/data-registry.js"></script>
+  <script defer src="js/data/amveuv.js"></script>
+  <script defer src="js/data/autiv.js"></script>
+  <script defer src="js/data/szgi3312.js"></script>
+  <script defer src="js/data/szgi4361.js"></script>
+  <script defer src="js/dom.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/flashcards.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/reader.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
